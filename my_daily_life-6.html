@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Daily Life</title>
+<style>
+:root{--green:#075333;--green2:#137a43;--pale:#eaf4e8;--cream:#fbfaf5;--ink:#173629;--muted:#718078;--line:#e4e9e1}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:var(--ink);font-family:Arial, sans-serif}
+header{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;position:sticky;top:0;z-index:5}
+.brand{font-size:23px;font-weight:800;color:var(--green);letter-spacing:.3px}.brand span{margin-right:9px}
+.profile{background:var(--pale);padding:10px 14px;border-radius:22px;color:var(--green);font-weight:bold}
+.layout{display:grid;grid-template-columns:225px 1fr;min-height:calc(100vh - 72px)}
+aside{background:linear-gradient(160deg,#06452e,#032e20);padding:25px 14px;color:white}
+.nav{display:flex;align-items:center;gap:13px;padding:14px 15px;border-radius:11px;margin:5px 0;cursor:pointer;font-weight:600;color:#e8f3eb}
+.nav.active,.nav:hover{background:#197344;color:white}.nav i{font-style:normal;width:20px;text-align:center;font-size:18px}
+main{padding:28px;max-width:1500px;width:100%;margin:auto}
+h1{font-size:28px;margin:0 0 8px}.date{color:var(--muted);margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 12px #17362908}
+.stat{display:flex;align-items:center;gap:13px}.bubble{width:47px;height:47px;border-radius:50%;background:var(--pale);display:grid;place-items:center;font-size:22px;color:var(--green)}
+.stat small{display:block;color:var(--muted);font-size:13px}.stat strong{font-size:25px}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:16px}
+.panel h2{font-size:18px;margin:0 0 16px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+button,select,input,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:var(--green);color:white;cursor:pointer;font-weight:600}button:hover{background:var(--green2)}button.secondary{background:var(--pale);color:var(--green)}button.danger{background:#fff0ee;color:#a53b31}
+select,input,textarea{border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink)}
+.addrow{display:grid;grid-template-columns:1fr 145px 125px auto;gap:8px;margin-bottom:15px}
+.task{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}.task input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
+.task .label{flex:1}.task.done .label{text-decoration:line-through;color:#9aa59e}.tag{font-size:12px;background:var(--pale);color:var(--green);padding:5px 8px;border-radius:20px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{background:#f7faf5;border:1px solid var(--line);border-radius:10px;padding:10px 6px;min-height:120px}.day b{display:block;text-align:center;font-size:13px;margin-bottom:10px}.day .mini{font-size:11px;background:#e6f2e5;border-radius:6px;padding:5px;margin:4px 0;overflow-wrap:anywhere}
+.progress{height:11px;background:#e7ece6;border-radius:20px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:var(--green2);width:0}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.calendar span{padding:9px 3px;border-radius:8px;background:#f7faf5;font-size:13px}.calendar .today{background:var(--green);color:white}
+.note{width:100%;min-height:120px;resize:vertical;background:#fff9df;border-color:#f3e8b8}
+.hidden{display:none!important}.view-tabs{display:flex;gap:7px;flex-wrap:wrap}.view-tabs button{background:var(--pale);color:var(--green)}.view-tabs button.active{background:var(--green);color:white}
+.empty{color:var(--muted);padding:18px 4px;text-align:center}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;padding:8px;gap:5px;position:sticky;top:72px;z-index:4}.nav{white-space:nowrap;padding:10px}.cards{grid-template-columns:repeat(2,1fr)}main{padding:18px}.grid{grid-template-columns:1fr}}
+@media(max-width:560px){header{padding:0 15px}.brand{font-size:19px}main{padding:14px}h1{font-size:23px}.cards{gap:8px}.card{padding:12px}.stat{gap:8px}.bubble{width:38px;height:38px}.stat strong{font-size:21px}.addrow{grid-template-columns:1fr 1fr}.addrow input:first-child{grid-column:1/-1}.addrow button{grid-column:1/-1}.week{gap:3px}.day{padding:6px 2px;min-height:90px}.day b{font-size:10px}.day .mini{font-size:9px;padding:3px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span>🌿</span>MY DAILY LIFE</div><div class="profile">👤 Qorshahayga</div></header>
+<div class="layout">
+<aside>
+<div class="nav active" data-view="dashboard"><i>⌂</i> Dashboard</div>
+<div class="nav" data-view="daily"><i>▣</i> Maalinle</div>
+<div class="nav" data-view="weekly"><i>▦</i> Toddobaadle</div>
+<div class="nav" data-view="monthly"><i>▤</i> Bille</div>
+<div class="nav" data-view="yearly"><i>▥</i> Sanadle</div>
+<div class="nav" data-view="goals"><i>◎</i> Hadafyada</div>
+<div class="nav" data-view="notes"><i>✎</i> Qoraallo</div>
+</aside>
+<main>
+<h1 id="welcome">Ku soo dhawoow My Daily Life</h1><div class="date" id="today"></div>
+<section id="dashboard">
+<div class="cards">
+<div class="card stat"><div class="bubble">▣</div><div><small>Hawlaha maanta</small><strong id="total">0</strong></div></div>
+<div class="card stat"><div class="bubble">✓</div><div><small>La dhammeeyay</small><strong id="done">0</strong></div></div>
+<div class="card stat"><div class="bubble">◎</div><div><small>Hadafyada</small><strong id="goalsCount">0</strong></div></div>
+<div class="card stat"><div class="bubble">🔥</div><div><small>Horumarka maanta</small><strong id="percent">0%</strong></div></div>
+</div>
+<div class="grid">
+<div class="panel">
+<div class="toolbar"><h2>Hawlaha aan qabanayo</h2><div class="view-tabs"><button class="active" data-filter="all">Dhammaan</button><button data-filter="today">Maanta</button></div></div>
+<div class="addrow"><input id="taskInput" placeholder="Qor hawsha aad qabanayso..."><select id="taskPeriod"><option value="daily">Maalinle</option><option value="weekly">Toddobaadle</option><option value="monthly">Bille</option><option value="yearly">Sanadle</option></select><input id="taskDate" type="date"><button id="addTask">+ Ku dar</button></div>
+<div id="taskList"></div>
+</div>
+<div class="panel"><h2>Horumarka maanta</h2><div style="font-size:34px;font-weight:bold" id="progressText">0%</div><div class="progress"><div id="progressBar"></div></div><p style="color:var(--muted);font-size:14px">Tallaabo kasta oo yar waxay kuu dhoweynaysaa hadafkaaga.</p><h2 style="margin-top:25px">Qoraal degdeg ah</h2><textarea class="note" id="quickNote" placeholder="Waxyaabaha muhiimka ah maanta..."></textarea></div>
+</div>
+</section>
+<section id="daily" class="hidden panel"><h2>Qorshaha maalinlaha</h2><p>Dooro taariikh oo ku dar hawlaha maalintaas.</p><input type="date" id="dailyDate"><div id="dailyList"></div></section>
+<section id="weekly" class="hidden panel"><div class="toolbar"><h2>Jadwalka toddobaadka</h2><input type="date" id="weekDate"></div><div class="week" id="weekGrid"></div></section>
+<section id="monthly" class="hidden">
+<div class="panel">
+  <div class="toolbar"><h2>Qorshahayga bisha</h2><input type="month" id="monthDate"></div>
+  <p style="color:var(--muted)">Qor waxa aad rabto inaad bishan qabato, kadibna kaydi qorshahaaga.</p>
+  <label><b>🎯 Hadafka ugu weyn ee bishan</b></label>
+  <input id="monthFocus" style="width:100%;margin:8px 0 15px" placeholder="Tusaale: inaan barto xirfad cusub...">
+  <label><b>📝 Qorshayaasha bishan</b></label>
+  <textarea id="monthPlan" class="note" style="margin-top:8px" placeholder="1. Qorshaha koowaad...&#10;2. Qorshaha labaad...&#10;3. Qorshaha saddexaad..."></textarea>
+  <label style="display:block;margin-top:14px"><b>📌 Waxyaabaha mudnaanta leh</b></label>
+  <textarea id="monthPriority" class="note" style="margin-top:8px" placeholder="Waxyaabaha aanan rabin inaan illoobo..."></textarea>
+  <p><button id="saveMonthPlan">Kaydi qorshaha bisha</button> <span id="monthSaved" style="color:var(--green)"></span></p>
+</div>
+<div class="panel" style="margin-top:16px"><h2>Horumarka bishan</h2><div id="monthSummary"></div></div>
+</section>
+<section id="yearly" class="hidden">
+<div class="panel">
+  <div class="toolbar"><h2>Qorshahayga sanadka</h2><input type="number" id="yearDate" min="2000" max="2100"></div>
+  <p style="color:var(--muted)">Sanad kasta u samee qorshe cad, hadafyo iyo tallaabooyin aad ku gaarto.</p>
+  <label><b>🌟 Aragtidayda sanadka</b></label>
+  <textarea id="yearVision" class="note" style="margin-top:8px" placeholder="Sanadkan waxaan rabaa inaan..."></textarea>
+  <label style="display:block;margin-top:14px"><b>🎯 Hadafyadayda waaweyn</b></label>
+  <textarea id="yearGoals" class="note" style="margin-top:8px" placeholder="1. Hadafka koowaad...&#10;2. Hadafka labaad...&#10;3. Hadafka saddexaad..."></textarea>
+  <label style="display:block;margin-top:14px"><b>📚 Waxyaabaha aan doonayo inaan barto ama horumariyo</b></label>
+  <textarea id="yearImprove" class="note" style="margin-top:8px" placeholder="Waxbarasho, shaqo, xirfado, caafimaad, xiriirro..."></textarea>
+  <label style="display:block;margin-top:14px"><b>🗓️ Qorshaha 12-ka bilood</b></label>
+  <textarea id="yearMilestones" class="note" style="margin-top:8px" placeholder="Janaayo: ...&#10;Febraayo: ...&#10;Maarso: ..."></textarea>
+  <p><button id="saveYearPlan">Kaydi qorshaha sanadka</button> <span id="yearSaved" style="color:var(--green)"></span></p>
+</div>
+<div class="panel" style="margin-top:16px"><h2>Hawlaha iyo horumarka sanadka</h2><div id="yearSummary"></div></div>
+</section>
+<section id="goals" class="hidden panel"><div class="toolbar"><h2>Hadafyadayda</h2></div><div class="addrow"><input id="goalInput" placeholder="Hadaf cusub..."><span></span><span></span><button id="addGoal">+ Ku dar</button></div><div id="goalList"></div></section>
+<section id="notes" class="hidden panel"><h2>Qoraalladayda</h2><textarea class="note" id="mainNote" placeholder="Halkan ku qor fikradahaaga, qorshahaaga iyo xusuus-qorka..."></textarea><p><button id="saveNote">Kaydi qoraalka</button> <span id="savedMsg" style="color:var(--green)"></span></p></section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id), today=new Date(), iso=d=>{let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+let tasks=JSON.parse(localStorage.getItem('mdl_tasks')||'[]'), goals=JSON.parse(localStorage.getItem('mdl_goals')||'[]');
+const save=()=>localStorage.setItem('mdl_tasks',JSON.stringify(tasks)), saveGoals=()=>localStorage.setItem('mdl_goals',JSON.stringify(goals));
+$('today').textContent=today.toLocaleDateString('so-SO',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+$('taskDate').value=iso(today);$('dailyDate').value=iso(today);$('weekDate').value=iso(today);$('monthDate').value=iso(today).slice(0,7);$('yearDate').value=today.getFullYear();
+function loadPlanFields(prefix, key){let data=JSON.parse(localStorage.getItem(key)||'{}');Object.keys(data).forEach(id=>{let el=$(id);if(el)el.value=data[id]||''})}
+function savePlanFields(ids,key,msg){let data={};ids.forEach(id=>data[id]=$(id).value);localStorage.setItem(key,JSON.stringify(data));$(msg).textContent='✓ Qorshaha waa la kaydiyay';setTimeout(()=>$(msg).textContent='',2500)}
+loadPlanFields('month','mdl_month_'+$('monthDate').value);
+loadPlanFields('year','mdl_year_'+$('yearDate').value);
+function loadMonthPlan(){['monthFocus','monthPlan','monthPriority'].forEach(id=>$(id).value='');loadPlanFields('month','mdl_month_'+$('monthDate').value)}
+function loadYearPlan(){['yearVision','yearGoals','yearImprove','yearMilestones'].forEach(id=>$(id).value='');loadPlanFields('year','mdl_year_'+$('yearDate').value)}
+$('monthDate').addEventListener('change',loadMonthPlan);$('yearDate').addEventListener('change',loadYearPlan);
+$('saveMonthPlan').onclick=()=>savePlanFields(['monthFocus','monthPlan','monthPriority'],'mdl_month_'+$('monthDate').value,'monthSaved');
+$('saveYearPlan').onclick=()=>savePlanFields(['yearVision','yearGoals','yearImprove','yearMilestones'],'mdl_year_'+$('yearDate').value,'yearSaved');
+function renderTasks(filter='all',target='taskList'){
+ let arr=tasks.filter(t=>filter==='all'||t.date===iso(today));
+ $(target).innerHTML=arr.length?'':'<div class="empty">Weli hawlo ma jiraan. Ku dar hawshaada koowaad.</div>';
+ arr.forEach(t=>{let row=document.createElement('div');row.className='task'+(t.done?' done':'');row.innerHTML=`<input type="checkbox" ${t.done?'checked':''}><span class="label"></span><span class="tag">${t.period==='daily'?'Maalinle':t.period==='weekly'?'Toddobaadle':t.period==='monthly'?'Bille':'Sanadle'}</span><small>${t.date||''}</small><button class="danger">✕</button>`;row.querySelector('.label').textContent=t.text;row.querySelector('input').onchange=e=>{t.done=e.target.checked;save();refresh()};row.querySelector('button').onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);save();refresh()};$(target).appendChild(row)});
+}
+function refresh(){renderTasks(currentFilter);let todays=tasks.filter(t=>t.date===iso(today)),d=todays.filter(t=>t.done).length,p=todays.length?Math.round(d/todays.length*100):0;$('total').textContent=todays.length;$('done').textContent=d;$('percent').textContent=p+'%';$('progressText').textContent=p+'%';$('progressBar').style.width=p+'%';$('goalsCount').textContent=goals.length;renderGoals();renderWeekly();renderMonthly();renderYearly();renderDaily()}
+let currentFilter='all';
+$('addTask').onclick=()=>{let text=$('taskInput').value.trim();if(!text){$('taskInput').focus();return}tasks.push({id:Date.now(),text,period:$('taskPeriod').value,date:$('taskDate').value||iso(today),done:false});save();$('taskInput').value='';refresh()};
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));refresh()});
+function renderDaily(){let date=$('dailyDate').value;let list=tasks.filter(t=>t.date===date);$('dailyList').innerHTML=list.length?list.map(t=>`<div class="task ${t.done?'done':''}"><span>${t.done?'✅':'◯'}</span><span class="label">${esc(t.text)}</span><span class="tag">${t.period}</span></div>`).join(''):'<div class="empty">Maalintan hawlo looma qorin.</div>'}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('dailyDate').onchange=renderDaily;
+function renderWeekly(){let base=new Date($('weekDate').value+'T12:00:00');if(isNaN(base))return;let day=(base.getDay()+6)%7;let mon=new Date(base);mon.setDate(base.getDate()-day);let names=['Isniin','Talaado','Arbaco','Khamiis','Jimce','Sabti','Axad'];$('weekGrid').innerHTML=names.map((n,i)=>{let d=new Date(mon);d.setDate(mon.getDate()+i);let ds=iso(d),items=tasks.filter(t=>t.date===ds);return `<div class="day"><b>${n}<br>${d.getDate()}/${d.getMonth()+1}</b>${items.map(t=>`<div class="mini">${t.done?'✓ ':''}${esc(t.text)}</div>`).join('')}</div>`}).join('')}
+$('weekDate').onchange=renderWeekly;
+function renderMonthly(){let v=$('monthDate').value;if(!v)return;let [y,m]=v.split('-').map(Number),arr=tasks.filter(t=>t.date&&t.date.startsWith(v));$('monthSummary').innerHTML=`<p><b>${new Date(y,m-1).toLocaleDateString('so-SO',{month:'long',year:'numeric'})}</b> — ${arr.length} hawlood, ${arr.filter(t=>t.done).length} la dhammeeyay.</p><div class="calendar">${['Isn','Tal','Arb','Kha','Jim','Sab','Axa'].map(x=>`<span><b>${x}</b></span>`).join('')}${Array.from({length:(new Date(y,m-1,1).getDay()+6)%7},()=>'<span></span>').join('')}${Array.from({length:new Date(y,m,0).getDate()},(_,i)=>`<span class="${i+1===today.getDate()&&m===today.getMonth()+1&&y===today.getFullYear()?'today':''}">${i+1}${arr.some(t=>Number(t.date.slice(-2))===i+1)?' •':''}</span>`).join('')}</div><div style="margin-top:15px">${arr.map(t=>`<div class="task">${t.done?'✓':'○'} <span class="label">${esc(t.text)}</span><small>${t.date}</small></div>`).join('')}</div>`}
+$('monthDate').onchange=renderMonthly;
+function renderYearly(){let y=String($('yearDate').value);let arr=tasks.filter(t=>t.date&&t.date.startsWith(y));let months=['Janaayo','Febraayo','Maarso','Abriil','Maajo','Juun','Luulyo','Agoosto','Sebtembar','Oktoobar','Nofeembar','Diseembar'];$('yearSummary').innerHTML=`<p><b>${y}</b> — ${arr.length} hawlood guud ahaan.</p><div class="cards" style="grid-template-columns:repeat(3,1fr)">${months.map((m,i)=>{let n=arr.filter(t=>Number(t.date.slice(5,7))===i+1).length;return `<div class="card"><b>${m}</b><p style="font-size:23px;margin:8px 0">${n}</p><small>hawlood</small></div>`}).join('')}</div>`}
+$('yearDate').onchange=renderYearly;
+function renderGoals(){$('goalList').innerHTML=goals.length?goals.map((g,i)=>`<div class="task"><span class="label">🎯 ${esc(g)}</span><button class="danger" onclick="removeGoal(${i})">✕</button></div>`).join(''):'<div class="empty">Halkan ku qor hadafyada aad rabto inaad gaarto.</div>'}
+window.removeGoal=i=>{goals.splice(i,1);saveGoals();refresh()};
+$('addGoal').onclick=()=>{let v=$('goalInput').value.trim();if(v){goals.push(v);saveGoals();$('goalInput').value='';refresh()}};
+$('quickNote').value=localStorage.getItem('mdl_quick')||'';$('quickNote').oninput=()=>localStorage.setItem('mdl_quick',$('quickNote').value);
+$('mainNote').value=localStorage.getItem('mdl_note')||'';$('saveNote').onclick=()=>{localStorage.setItem('mdl_note',$('mainNote').value);$('savedMsg').textContent='✓ Waa la kaydiyay';setTimeout(()=>$('savedMsg').textContent='',2200)};
+document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x===n));['dashboard','daily','weekly','monthly','yearly','goals','notes'].forEach(v=>$(v).classList.toggle('hidden',v!==n.dataset.view));$('welcome').textContent=n.dataset.view==='dashboard'?'Ku soo dhawoow My Daily Life':n.textContent.trim();});
+refresh();
+</script>
+</body></html>
